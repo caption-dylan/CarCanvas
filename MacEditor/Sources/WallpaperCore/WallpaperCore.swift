@@ -33,6 +33,29 @@ public struct PixelSize: Equatable, Sendable {
     }
 }
 
+/// Published physical panel geometry, not a measured CarPlay cache size.
+public enum BuickEnvisionPlus2026 {
+    public static let modelName = "别克昂科威 Plus 2026 款"
+    public static let displayName = "EYEMAX 30 英寸 6K 弧面屏"
+    public static let panelWidth = 6008
+    public static let panelHeight = 934
+    public static let infotainmentVersion = "V5.0"
+
+    public static var panelSize: PixelSize {
+        // Constants are within PixelSize limits.
+        try! PixelSize(width: panelWidth, height: panelHeight)
+    }
+
+    public static func initialDimensions(width: String, height: String) -> (String, String) {
+        // Migrate only the old unconfigured state; preserve custom calibrations.
+        if width.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+            height.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return (String(panelWidth), String(panelHeight))
+        }
+        return (width, height)
+    }
+}
+
 public struct RGB: Equatable, Sendable {
     public let red: UInt8
     public let green: UInt8

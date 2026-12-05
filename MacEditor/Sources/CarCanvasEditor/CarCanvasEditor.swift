@@ -28,8 +28,8 @@ private enum Appearance: String, CaseIterable, Identifiable {
 }
 
 struct EditorView: View {
-    @AppStorage("buick.width") private var width = ""
-    @AppStorage("buick.height") private var height = ""
+    @AppStorage("buick.width") private var width = String(BuickEnvisionPlus2026.panelWidth)
+    @AppStorage("buick.height") private var height = String(BuickEnvisionPlus2026.panelHeight)
     @AppStorage("buick.dayColor") private var dayColor = ""
     @AppStorage("buick.nightColor") private var nightColor = ""
     @AppStorage("buick.nightDim") private var nightDim = 0.35
@@ -41,7 +41,7 @@ struct EditorView: View {
     @State private var flatten = false
     @State private var preview: CGImage?
     @State private var alpha: AlphaReport?
-    @State private var status = "请导入车机截图或输入 CarPlay 缓存的真实尺寸。"
+    @State private var status = "已预设 2026 款整屏参数；CarPlay 壁纸请按实际缓存尺寸校准。"
     @State private var error: String?
 
     private var size: PixelSize? {
@@ -59,14 +59,14 @@ struct EditorView: View {
         HSplitView {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Text("昂科威 Plus · 专属模板").font(.title2.weight(.semibold))
+                    Text(BuickEnvisionPlus2026.modelName).font(.title2.weight(.semibold))
                     Spacer()
                     Picker("预览", selection: $appearance) {
                         ForEach(Appearance.allCases) { Text($0.rawValue).tag($0) }
                     }
                     .pickerStyle(.segmented).frame(width: 160)
                 }
-                Text("可校准模板 · 非官方固定分辨率").font(.caption).foregroundStyle(.secondary)
+                Text("EYEMAX 30 英寸 6K · 整屏预设 6008 × 934").font(.caption).foregroundStyle(.secondary)
                 previewArea
                 if let alpha {
                     HStack {
@@ -82,6 +82,21 @@ struct EditorView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     GroupBox("车机尺寸与取色") {
                         VStack(alignment: .leading, spacing: 10) {
+                            Text(BuickEnvisionPlus2026.displayName).font(.subheadline.weight(.medium))
+                            Text("整屏 6008 × 934 px · 车机 \(BuickEnvisionPlus2026.infotainmentVersion)")
+                                .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                            Button("恢复 2026 款整屏默认尺寸", systemImage: "arrow.counterclockwise") {
+                                width = String(BuickEnvisionPlus2026.panelWidth)
+                                height = String(BuickEnvisionPlus2026.panelHeight)
+                                status = "已恢复 6008 × 934 整屏预设。"
+                            }
+                            .disabled(size == BuickEnvisionPlus2026.panelSize)
+                            Text(size == BuickEnvisionPlus2026.panelSize
+                                 ? "当前：整屏预设（非实测 CarPlay 缓存）"
+                                 : "当前：自定义壁纸输出尺寸")
+                                .font(.caption).foregroundStyle(.secondary)
+                            Text("CarPlay 可能只使用屏幕的一部分；请按 iOS 缓存真实像素校准。")
+                                .font(.caption).foregroundStyle(.secondary)
                             Button("导入车机参考截图…", systemImage: "photo") { importReference() }
                             if let reference {
                                 Text("截图 \(reference.width) × \(reference.height)").font(.caption.monospacedDigit())
@@ -141,6 +156,11 @@ struct EditorView: View {
                     }
                 }.padding(14)
             }.frame(minWidth: 300, idealWidth: 330, maxWidth: 380)
+        }
+        .onAppear {
+            let initial = BuickEnvisionPlus2026.initialDimensions(width: width, height: height)
+            if width != initial.0 { width = initial.0 }
+            if height != initial.1 { height = initial.1 }
         }
         .onChange(of: width) { _, _ in refresh() }
         .onChange(of: height) { _, _ in refresh() }

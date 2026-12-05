@@ -3,6 +3,20 @@ import CoreGraphics
 @testable import WallpaperCore
 
 final class WallpaperCoreTests: XCTestCase {
+    func testBuick2026DefaultsAndCalibrationMigration() throws {
+        let preset = BuickEnvisionPlus2026.panelSize
+        XCTAssertEqual(preset, try PixelSize(width: 6008, height: 934))
+        let empty = BuickEnvisionPlus2026.initialDimensions(width: "", height: "")
+        XCTAssertEqual(empty.0, "6008")
+        XCTAssertEqual(empty.1, "934")
+        let calibrated = BuickEnvisionPlus2026.initialDimensions(width: "1920", height: "720")
+        XCTAssertEqual(calibrated.0, "1920")
+        XCTAssertEqual(calibrated.1, "720")
+        let incomplete = BuickEnvisionPlus2026.initialDimensions(width: "1920", height: "")
+        XCTAssertEqual(incomplete.0, "1920")
+        XCTAssertEqual(incomplete.1, "")
+    }
+
     func testDimensionsAndCrop() throws {
         XCTAssertThrowsError(try PixelSize(width: 0, height: 100))
         XCTAssertThrowsError(try PixelSize(width: 8192, height: 8192))
