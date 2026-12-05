@@ -17,6 +17,29 @@ final class WallpaperCoreTests: XCTestCase {
         XCTAssertEqual(incomplete.1, "")
     }
 
+    func testFullyTransparentPNGAtCustomAndDefaultSizes() throws {
+        for size in [try PixelSize(width: 17, height: 9), BuickEnvisionPlus2026.panelSize] {
+            let data = try WallpaperCore.transparentPNG(size: size)
+            let decoded = try WallpaperCore.decodePNG(data)
+            XCTAssertEqual(decoded.width, size.width)
+            XCTAssertEqual(decoded.height, size.height)
+            let report = try WallpaperCore.alphaReport(decoded)
+            XCTAssertEqual(report.minimum, 0)
+            XCTAssertEqual(report.maximum, 0)
+            XCTAssertEqual(report.transparent, size.width * size.height)
+            XCTAssertEqual(report.translucent, 0)
+            XCTAssertEqual(report.opaque, 0)
+        }
+    }
+
+    func testTransparentImageRemainsTransparentAtNight() throws {
+        let size = try PixelSize(width: 40, height: 20)
+        let image = try WallpaperCore.transparentImage(size: size)
+        let night = try WallpaperCore.render(image, size: size, dim: 0.85)
+        XCTAssertEqual(try WallpaperCore.alphaReport(night).transparent, 800)
+        XCTAssertTrue(try WallpaperCore.alphaMatches(image, night))
+    }
+
     func testDimensionsAndCrop() throws {
         XCTAssertThrowsError(try PixelSize(width: 0, height: 100))
         XCTAssertThrowsError(try PixelSize(width: 8192, height: 8192))

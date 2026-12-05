@@ -210,6 +210,35 @@ public enum WallpaperCore {
         return result
     }
 
+    /// Generate a completely transparent RGBA image at the requested pixel size.
+    public static func transparentImage(size: PixelSize) throws -> CGImage {
+        guard let c = CGContext(data: nil, width: size.width, height: size.height,
+                                bitsPerComponent: 8, bytesPerRow: size.width * 4,
+                                space: space, bitmapInfo: bitmapInfo) else { throw WallpaperError.renderFailed }
+        c.clear(CGRect(origin: .zero, size: size.cgSize))
+        guard let image = c.makeImage() else { throw WallpaperError.renderFailed }
+        return image
+    }
+
+    /// Encode and verify the dimensions and every alpha sample before saving.
+    public static func checkedPNG(_ image: CGImage, size: PixelSize) throws -> Data {
+        guard image.width == size.width, image.height == size.height else { throw WallpaperError.invalidSize }
+        let data = try png(image)
+        let decoded = try decodePNG(data)
+        guard decoded.width == size.width, decoded.height == size.height,
+              try alphaMatches(decoded, image) else { throw WallpaperError.encodeFailed }
+        return data
+    }
+
+    /// Independent of imported images, color sampling, flattening or night dimming.
+    public static func transparentPNG(size: PixelSize) throws -> Data {
+        let data = try checkedPNG(transparentImage(size: size), size: size)
+        let report = try alphaReport(decodePNG(data))
+        guard report.minimum == 0, report.maximum == 0,
+              report.transparent == size.width * size.height else { throw WallpaperError.encodeFailed }
+        return data
+    }
+
     public static func alphaProbe(size: PixelSize) throws -> CGImage {
         guard let c = CGContext(data: nil, width: size.width, height: size.height,
                                 bitsPerComponent: 8, bytesPerRow: size.width * 4,
