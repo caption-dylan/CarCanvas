@@ -73,6 +73,16 @@ bash scripts/install.sh --team YOUR_TEAM_ID --app-group group.your.carcanvas --b
 
 默认自动生成工程、Debug 构建、签名并通过 `devicectl` 安装。多个设备时用 `--device UDID` 指定；`--release` 构建 Release，`--launch` 安装后启动。常用签名配置可通过环境变量 `CARCANVAS_TEAM_ID`、`CARCANVAS_APP_GROUP`、`CARCANVAS_BUNDLE_ID` 保存到本地 shell 配置，之后只执行 `bash scripts/install.sh`。不修改原始签名文件，不影响未签名 IPA 构建。如果账号不能为 App Group 配置签名，请使用原有支持 App Group 的侧载方式。
 
+## macOS 壁纸编辑器
+
+昂科威 Plus 可校准模板、背景取色、日夜预览及透明 PNG 导出：
+
+```sh
+bash scripts/run-mac-editor.sh
+```
+
+详见 [使用说明及真机验证边界](docs/buick-wallpaper-editor.md)。
+
 ## 许可与致谢
 
 [GPL-3.0-or-later](LICENSE) · [组件许可](THIRD_PARTY_LICENSES/README.md)

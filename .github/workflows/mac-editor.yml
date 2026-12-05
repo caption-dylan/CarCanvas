@@ -1,0 +1,32 @@
+name: CarCanvas macOS editor
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'MacEditor/**'
+      - 'scripts/run-mac-editor.sh'
+      - '.github/workflows/mac-editor.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'MacEditor/**'
+      - 'scripts/run-mac-editor.sh'
+      - '.github/workflows/mac-editor.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  editor:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check launch script syntax
+        run: bash -n scripts/run-mac-editor.sh
+      - name: Verify crop, color and PNG alpha
+        run: swift test --package-path MacEditor
+      - name: Build editor
+        run: swift build --package-path MacEditor -c release

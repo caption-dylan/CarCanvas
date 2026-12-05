@@ -73,6 +73,16 @@ bash scripts/install.sh --team YOUR_TEAM_ID --app-group group.your.carcanvas --b
 
 The script generates the project, builds Debug, signs and installs via `devicectl`. Use `--device UDID` for multiple devices, `--release` for Release or `--launch` to open the app. For repeated installs, export `CARCANVAS_TEAM_ID`, `CARCANVAS_APP_GROUP` and `CARCANVAS_BUNDLE_ID` in your shell, then run `bash scripts/install.sh`. Signing configuration stays local; the unsigned IPA workflow is unchanged. If your account cannot provision App Groups, use the existing supported sideload route instead.
 
+## macOS wallpaper editor
+
+Calibratable Buick Envision Plus profile, background color sampling, day/night previews and PNG alpha-preserving exports:
+
+```sh
+bash scripts/run-mac-editor.sh
+```
+
+See the [editor guide and device validation limitations](docs/buick-wallpaper-editor.md) (Chinese).
+
 ## License and credits
 
 [GPL-3.0-or-later](LICENSE) · [Component licenses](THIRD_PARTY_LICENSES/README.md)

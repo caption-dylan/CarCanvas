@@ -8,6 +8,7 @@ struct PhotoCropRequest: Identifiable {
     let preview: CGImage
     let pixelSize: CGSize
     let channelOrder: CPBitmapTemplate.ChannelOrder
+    var isBundled = false
 }
 
 @MainActor
