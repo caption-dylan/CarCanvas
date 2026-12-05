@@ -61,6 +61,18 @@ xcodegen generate
 bash scripts/build-unsigned-ipa.sh
 ```
 
+### Install directly on a physical device
+
+Connect and trust your iPhone/iPad, enable Developer Mode, and sign in to Xcode Accounts. Use a development team with a registered App Group associated with your bundle ID. The original placeholder group is not valid for your team.
+
+```sh
+brew install xcodegen
+bash scripts/install.sh --list
+bash scripts/install.sh --team YOUR_TEAM_ID --app-group group.your.carcanvas --bundle-id com.your.carcanvas
+```
+
+The script generates the project, builds Debug, signs and installs via `devicectl`. Use `--device UDID` for multiple devices, `--release` for Release or `--launch` to open the app. For repeated installs, export `CARCANVAS_TEAM_ID`, `CARCANVAS_APP_GROUP` and `CARCANVAS_BUNDLE_ID` in your shell, then run `bash scripts/install.sh`. Signing configuration stays local; the unsigned IPA workflow is unchanged. If your account cannot provision App Groups, use the existing supported sideload route instead.
+
 ## macOS wallpaper editor
 
 Calibratable Buick Envision Plus profile, background color sampling, day/night previews and PNG alpha-preserving exports:
