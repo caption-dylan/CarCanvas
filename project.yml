@@ -42,6 +42,23 @@ targets:
       - path: vendor/worse_query
         excludes:
           - "NOTICE.md"
+    # Device installs must copy localizations before Xcode signs the app.
+    # The existing unsigned IPA script retains its own packaging flow.
+    postBuildScripts:
+      - name: Copy localizations for device install
+        basedOnDependencyAnalysis: false
+        script: |
+          set -eu
+          [ "${CARCANVAS_DEVICE_INSTALL:-NO}" = YES ] || exit 0
+          for lang in en ja zh-Hans; do
+            dst="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/$lang.lproj"
+            mkdir -p "$dst"
+            for name in Localizable.strings InfoPlist.strings; do
+              src="$SRCROOT/CarCanvas/Resources/$lang.lproj/$name"
+              [ -s "$src" ] || { echo "error: Missing $src"; exit 1; }
+              plutil -convert binary1 -o "$dst/$name" "$src"
+            done
+          done
     dependencies:
       - sdk: Security.framework
     settings:

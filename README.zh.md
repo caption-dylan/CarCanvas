@@ -61,6 +61,18 @@ xcodegen generate
 bash scripts/build-unsigned-ipa.sh
 ```
 
+### 直接安装到真机
+
+连接 iPhone/iPad、信任 Mac、开启开发者模式，并在 Xcode Accounts 登录。需要支持 App Group 的开发团队，以及已关联到 Bundle ID 的 App Group；仓库原有占位 Group 不能直接用于你的团队。
+
+```sh
+brew install xcodegen
+bash scripts/install.sh --list
+bash scripts/install.sh --team YOUR_TEAM_ID --app-group group.your.carcanvas --bundle-id com.your.carcanvas
+```
+
+默认自动生成工程、Debug 构建、签名并通过 `devicectl` 安装。多个设备时用 `--device UDID` 指定；`--release` 构建 Release，`--launch` 安装后启动。常用签名配置可通过环境变量 `CARCANVAS_TEAM_ID`、`CARCANVAS_APP_GROUP`、`CARCANVAS_BUNDLE_ID` 保存到本地 shell 配置，之后只执行 `bash scripts/install.sh`。不修改原始签名文件，不影响未签名 IPA 构建。如果账号不能为 App Group 配置签名，请使用原有支持 App Group 的侧载方式。
+
 ## 许可与致谢
 
 [GPL-3.0-or-later](LICENSE) · [组件许可](THIRD_PARTY_LICENSES/README.md)
