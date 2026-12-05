@@ -34,6 +34,7 @@ struct EditorView: View {
     @AppStorage("buick.nightColor") private var nightColor = ""
     @AppStorage("buick.nightDim") private var nightDim = 0.35
     @State private var source: CGImage?
+    @State private var isTransparentMode = false
     @State private var reference: CGImage?
     @State private var appearance: Appearance = .day
     @State private var centerX = 0.5
@@ -52,8 +53,8 @@ struct EditorView: View {
     private func color(for mode: Appearance) -> RGB? {
         RGB(hex: mode == .day ? dayColor : nightColor)
     }
-    private var ready: Bool { source != nil && size != nil && (!flatten || currentColor != nil) }
-    private var pairReady: Bool { source != nil && size != nil && (!flatten || (color(for: .day) != nil && color(for: .night) != nil)) }
+    private var ready: Bool { size != nil && (isTransparentMode || (source != nil && (!flatten || currentColor != nil))) }
+    private var pairReady: Bool { size != nil && (isTransparentMode || (source != nil && (!flatten || (color(for: .day) != nil && color(for: .night) != nil)))) }
 
     var body: some View {
         HSplitView {
@@ -124,23 +125,31 @@ struct EditorView: View {
                             Button("导入壁纸…", systemImage: "photo.on.rectangle") { importSource() }
                             Button("生成透明度测试图", systemImage: "checkerboard.rectangle") { makeProbe() }
                                 .disabled(size == nil)
+                            Button("生成 100% 全透明背景", systemImage: "square.dashed") { makeTransparent() }
+                                .disabled(size == nil)
+                            if isTransparentMode {
+                                Label("全透明模式 · 所有像素 Alpha = 0", systemImage: "checkmark.circle")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
                             Toggle("用原车颜色填充透明区域", isOn: $flatten)
-                            Text(flatten ? "填充后输出为不透明 PNG。" : "保留透明通道；背景色仅用于预览。")
+                                .disabled(isTransparentMode)
+                            Text(isTransparentMode ? "全透明模式不受背景色、裁剪及夜间降亮影响。" : (flatten ? "填充后输出为不透明 PNG。" : "保留透明通道；背景色仅用于预览。"))
                                 .font(.caption).foregroundStyle(.secondary)
                             HStack {
                                 Text("横向裁剪")
-                                Slider(value: $centerX, in: 0...1).accessibilityLabel("横向裁剪")
+                                Slider(value: $centerX, in: 0...1).accessibilityLabel("横向裁剪").disabled(isTransparentMode)
                             }
                             HStack {
                                 Text("纵向裁剪")
-                                Slider(value: $centerY, in: 0...1).accessibilityLabel("纵向裁剪")
+                                Slider(value: $centerY, in: 0...1).accessibilityLabel("纵向裁剪").disabled(isTransparentMode)
                             }
                             HStack {
                                 Text("夜间降亮")
-                                Slider(value: $nightDim, in: 0...0.85).accessibilityLabel("夜间降亮")
+                                Slider(value: $nightDim, in: 0...0.85).accessibilityLabel("夜间降亮").disabled(isTransparentMode)
                                 Text("\(Int(nightDim * 100))%").monospacedDigit()
                             }
                             Button("重置裁剪位置") { centerX = 0.5; centerY = 0.5 }
+                                .disabled(isTransparentMode)
                         }.frame(maxWidth: .infinity, alignment: .leading).padding(4)
                     }
                     GroupBox("导出") {
@@ -149,6 +158,8 @@ struct EditorView: View {
                                 .disabled(!ready)
                             Button("同时导出日间 / 夜间 PNG…", systemImage: "square.and.arrow.up.on.square") { exportPair() }
                                 .disabled(!pairReady)
+                            Button("导出 100% 全透明 PNG…", systemImage: "square.and.arrow.up") { exportTransparent() }
+                                .disabled(size == nil)
                             Text("导出后可传至 iPhone，在 CarCanvas 中分别选择 Light / Dark 缓存。")
                                 .font(.caption).foregroundStyle(.secondary)
                             Text("本工具不会修改系统缓存，也不会控制车机日夜切换。").font(.caption).foregroundStyle(.secondary)
@@ -183,7 +194,7 @@ struct EditorView: View {
                 if let preview {
                     let fitted = fit(preview, into: geometry.size, padding: 18)
                     ZStack {
-                        if let color = currentColor {
+                        if !isTransparentMode, let color = currentColor {
                             Color(cgColor: color.cgColor)
                         } else {
                             Checkerboard()
@@ -257,6 +268,7 @@ struct EditorView: View {
         guard let url = openImage() else { return }
         perform {
             source = try WallpaperCore.load(url)
+            isTransparentMode = false
             centerX = 0.5; centerY = 0.5
             status = "已导入 \(url.lastPathComponent)"
             refresh()
@@ -267,13 +279,25 @@ struct EditorView: View {
         guard let size else { return }
         perform {
             source = try WallpaperCore.alphaProbe(size: size)
+            isTransparentMode = false
             centerX = 0.5; centerY = 0.5; flatten = false; appearance = .day
             status = "从左至右：0%、25%、50%、100% 不透明度。"
             refresh()
         }
     }
 
+    private func makeTransparent() {
+        guard size != nil else { return }
+        source = nil
+        isTransparentMode = true
+        flatten = false
+        centerX = 0.5; centerY = 0.5
+        status = "已生成 100% 全透明背景；导出使用当前尺寸。"
+        refresh()
+    }
+
     private func render(_ mode: Appearance, at size: PixelSize) throws -> CGImage {
+        if isTransparentMode { return try WallpaperCore.transparentImage(size: size) }
         guard let source else { throw WallpaperError.unreadableImage }
         if flatten && color(for: mode) == nil { throw WallpaperError.renderFailed }
         return try WallpaperCore.render(source, size: size,
@@ -294,24 +318,31 @@ struct EditorView: View {
     }
 
     private func checkedPNG(_ mode: Appearance, size: PixelSize) throws -> Data {
-        let image = try render(mode, at: size)
-        let data = try WallpaperCore.png(image)
-        let decoded = try WallpaperCore.decodePNG(data)
-        guard decoded.width == size.width, decoded.height == size.height,
-              try WallpaperCore.alphaMatches(decoded, image)
-        else { throw WallpaperError.encodeFailed }
-        return data
+        if isTransparentMode { return try WallpaperCore.transparentPNG(size: size) }
+        return try WallpaperCore.checkedPNG(render(mode, at: size), size: size)
     }
 
     private func exportCurrent() {
         guard ready, let size else { return }
         let panel = NSSavePanel()
         panel.allowedContentTypes = [.png]
-        panel.nameFieldStringValue = appearance == .day ? "Buick-Envision-Plus-Light.png" : "Buick-Envision-Plus-Dark.png"
+        panel.nameFieldStringValue = isTransparentMode ? "Buick-Envision-Plus-Transparent.png" : (appearance == .day ? "Buick-Envision-Plus-Light.png" : "Buick-Envision-Plus-Dark.png")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         perform {
             try checkedPNG(appearance, size: size).write(to: url, options: .atomic)
             status = "已导出 \(size.width) × \(size.height) PNG；通过 Alpha 回读检查。"
+        }
+    }
+
+    private func exportTransparent() {
+        guard let size else { return }
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.png]
+        panel.nameFieldStringValue = "Buick-Envision-Plus-Transparent.png"
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        perform {
+            try WallpaperCore.transparentPNG(size: size).write(to: url, options: .atomic)
+            status = "已导出 \(size.width) × \(size.height) 全透明 PNG；所有像素 Alpha = 0。"
         }
     }
 
