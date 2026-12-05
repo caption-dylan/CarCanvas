@@ -61,6 +61,16 @@ xcodegen generate
 bash scripts/build-unsigned-ipa.sh
 ```
 
+## macOS 壁纸编辑器
+
+昂科威 Plus 可校准模板、背景取色、日夜预览及透明 PNG 导出：
+
+```sh
+bash scripts/run-mac-editor.sh
+```
+
+详见 [使用说明及真机验证边界](docs/buick-wallpaper-editor.md)。
+
 ## 许可与致谢
 
 [GPL-3.0-or-later](LICENSE) · [组件许可](THIRD_PARTY_LICENSES/README.md)
