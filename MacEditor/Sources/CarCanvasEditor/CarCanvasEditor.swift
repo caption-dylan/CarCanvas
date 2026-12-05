@@ -72,7 +72,7 @@ struct EditorView: View {
                     HStack {
                         Label("Alpha \(alpha.minimum)–\(alpha.maximum)", systemImage: "checkerboard.rectangle")
                         Spacer()
-                        Text("透明 \(alpha.transparent) · 半透明 \(alpha.translucent) · 不透明 \(alpha.opaque)")
+                        Text("预览像素：透明 \(alpha.transparent) · 半透明 \(alpha.translucent) · 不透明 \(alpha.opaque)")
                     }.font(.caption.monospacedDigit()).foregroundStyle(.secondary)
                 }
                 Text(status).font(.caption).foregroundStyle(.secondary)
@@ -173,7 +173,7 @@ struct EditorView: View {
                     }
                     .frame(width: fitted.width, height: fitted.height)
                     .clipped()
-                    .overlay { Rectangle().strokeBorder(.secondary.opacity(0.35), lineWidth: 1) }
+                    .overlay { Rectangle().strokeBorder(Color.secondary.opacity(0.35), lineWidth: 1) }
                 } else {
                     ContentUnavailableView("导入壁纸开始编辑", systemImage: "photo.on.rectangle",
                                            description: Text("先校准屏幕尺寸，再选择图片。"))
@@ -211,7 +211,7 @@ struct EditorView: View {
             Text(label).frame(width: 38, alignment: .leading)
             RoundedRectangle(cornerRadius: 4)
                 .fill(RGB(hex: value.wrappedValue).map { Color(cgColor: $0.cgColor) } ?? .clear)
-                .overlay { RoundedRectangle(cornerRadius: 4).strokeBorder(.secondary, lineWidth: 1) }
+                .overlay { RoundedRectangle(cornerRadius: 4).strokeBorder(Color.secondary, lineWidth: 1) }
                 .frame(width: 24, height: 20)
             TextField("#RRGGBB", text: value).textFieldStyle(.roundedBorder)
                 .accessibilityLabel(label + "背景色")
@@ -278,7 +278,7 @@ struct EditorView: View {
         let data = try WallpaperCore.png(image)
         let decoded = try WallpaperCore.decodePNG(data)
         guard decoded.width == size.width, decoded.height == size.height,
-              try WallpaperCore.alphaReport(decoded) == WallpaperCore.alphaReport(image)
+              try WallpaperCore.alphaMatches(decoded, image)
         else { throw WallpaperError.encodeFailed }
         return data
     }

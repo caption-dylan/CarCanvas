@@ -164,9 +164,16 @@ public enum WallpaperCore {
                            translucent: translucent, opaque: opaque)
     }
 
+    /// Compare every alpha sample, not just a histogram of transparency.
+    public static func alphaMatches(_ first: CGImage, _ second: CGImage) throws -> Bool {
+        guard first.width == second.width, first.height == second.height else { return false }
+        let a = try rgba(first), b = try rgba(second)
+        return stride(from: 3, to: a.count, by: 4).allSatisfy { a[$0] == b[$0] }
+    }
+
     public static func png(_ image: CGImage) throws -> Data {
         let data = NSMutableData()
-        guard let destination = CGImageDestinationCreateWithData(data, UTType.png.identifier as CFString, 1, nil)
+        guard let destination = CGImageDestinationCreateWithData(data as CFMutableData, UTType.png.identifier as CFString, 1, nil)
         else { throw WallpaperError.encodeFailed }
         CGImageDestinationAddImage(destination, image, nil)
         guard CGImageDestinationFinalize(destination) else { throw WallpaperError.encodeFailed }

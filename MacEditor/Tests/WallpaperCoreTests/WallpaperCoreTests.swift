@@ -21,10 +21,12 @@ final class WallpaperCoreTests: XCTestCase {
         XCTAssertEqual(original.opaque, 200)
         let night = try WallpaperCore.render(image, size: size, dim: 0.45)
         XCTAssertEqual(try WallpaperCore.alphaReport(night), original)
+        XCTAssertTrue(try WallpaperCore.alphaMatches(image, night))
         let decoded = try WallpaperCore.decodePNG(WallpaperCore.png(night))
         XCTAssertEqual(decoded.width, 40)
         XCTAssertEqual(decoded.height, 20)
         XCTAssertEqual(try WallpaperCore.alphaReport(decoded), original)
+        XCTAssertTrue(try WallpaperCore.alphaMatches(night, decoded))
     }
 
     func testOpaqueBackgroundAndColorSampling() throws {
