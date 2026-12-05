@@ -14,6 +14,9 @@ struct CarPlayBrowserView: View {
     @State private var pickedItem: PhotosPickerItem?
     @State private var pickedTarget: WallpaperTarget?
     @State private var showPhotoPicker = false
+    @State private var libraryTarget: WallpaperTarget?
+    @State private var librarySelection: BundledWallpaper?
+    @State private var libraryWantsPhotos = false
     @State private var isPreparingCrop = false
     @State private var preparedCrop: PhotoCropRequest?
     @State private var cropSelection: PhotoCropRequest?
@@ -119,6 +122,17 @@ struct CarPlayBrowserView: View {
         }
         .task { await store.load() }
         .refreshable { if !edits.isWorking && !isPreparingCrop { await store.load(forceRefresh: true) } }
+        .sheet(item: $libraryTarget, onDismiss: finishLibrarySelection) { target in
+            BundledWallpaperPicker(onSelect: { item in
+                pickedTarget = target
+                librarySelection = item
+                libraryTarget = nil
+            }, onPhotos: {
+                pickedTarget = target
+                libraryWantsPhotos = true
+                libraryTarget = nil
+            })
+        }
         .photosPicker(isPresented: $showPhotoPicker, selection: $pickedItem, matching: .images)
         .onChange(of: pickedItem) { _, item in
             guard let item, let target = pickedTarget else { return }
@@ -132,7 +146,7 @@ struct CarPlayBrowserView: View {
         }
         .sheet(item: $cropSelection) { request in
             PhotoCropView(image: request.preview, targetPixelSize: request.pixelSize,
-                          customCropSize: settings.customCropSize,
+                          customCropSize: request.isBundled ? nil : settings.customCropSize,
                           onSaveCropSize: { settings.customCropSize = $0 }) { center, size in
                 try await edits.stagePhoto(for: request.target, channelOrder: request.channelOrder,
                                            cropCenter: center, expectedPixelSize: request.pixelSize,
@@ -203,7 +217,7 @@ struct CarPlayBrowserView: View {
 
     private func canPick(_ target: WallpaperTarget) -> Bool {
         edits.isReady && !edits.isWorking && !store.isLoading && !isPreparingCrop
-            && !showPhotoPicker && preparedCrop == nil && cropSelection == nil
+            && libraryTarget == nil && !showPhotoPicker && preparedCrop == nil && cropSelection == nil
             && store.targets.contains(where: { $0.path == target.path })
             && !history.backupFailures.contains(target.fileName)
     }
@@ -218,8 +232,40 @@ struct CarPlayBrowserView: View {
     private func pick(_ target: WallpaperTarget) {
         guard canPick(target) else { return }
         pickedItem = nil
-        pickedTarget = target
-        showPhotoPicker = true
+        pickedTarget = nil
+        librarySelection = nil
+        libraryWantsPhotos = false
+        libraryTarget = target
+    }
+
+    private func finishLibrarySelection() {
+        guard let target = pickedTarget else { return }
+        if libraryWantsPhotos {
+            libraryWantsPhotos = false
+            showPhotoPicker = true
+            return
+        }
+        guard let item = librarySelection else { pickedTarget = nil; return }
+        librarySelection = nil
+        guard canPick(target) else { pickedTarget = nil; return }
+        let order = settings.channelOrder
+        isPreparingCrop = true
+        Task {
+            defer { isPreparingCrop = false; pickedTarget = nil }
+            do {
+                let size = try await Task.detached(priority: .userInitiated) {
+                    try WallpaperService(channelOrder: order).targetPixelSize(for: target)
+                }.value
+                let image = try item.image(size: size)
+                guard let data = image.pngData(),
+                      let preview = WallpaperService.photoPreview(data: data, maxPixelSize: 1600) else {
+                    throw CCError.renderFailed
+                }
+                preparedCrop = PhotoCropRequest(target: target, data: data, preview: preview,
+                                                pixelSize: size, channelOrder: order, isBundled: true)
+                presentPreparedCrop()
+            } catch { self.error = error.localizedDescription }
+        }
     }
 
     private func restore(_ target: WallpaperTarget) {

@@ -151,3 +151,15 @@
 "CACHE_RESTORE_ALL_TITLE" = "すべての原本の復元を一時保存しますか？";
 "CACHE_RESTORE_ALL_MESSAGE" = "一覧にある有効な保存原本の復元を一時保存します。そのファイル名の保留中の変更のみ置き換えます。まだ書き込みもログアウトも行いません。「適用」で実行するか「クリア」で取り消してください。";
 "CACHE_EDIT_NOTHING_PENDING" = "適用する変更がありません。";
+
+/* Built-in wallpaper library */
+"LIBRARY_TITLE" = "壁紙ライブラリ";
+"LIBRARY_BUICK_TITLE" = "Buick Envision Plus・純正壁紙";
+"LIBRARY_OEM_EMPTY" = "確認済みの純正画像なし";
+"LIBRARY_OEM_EMPTY_HINT" = "2026年モデルの純正壁紙一式は未確認です。確認済みの許諾画像がここに表示されます。";
+"LIBRARY_TEST_TITLE" = "内蔵テスト背景";
+"LIBRARY_TEST_HINT" = "自作テスト画像であり、純正壁紙ではありません。CarPlay で透明度が失われる場合があります。";
+"LIBRARY_TRANSPARENT" = "透明背景";
+"LIBRARY_ALPHA_PROBE" = "アルファテスト";
+"LIBRARY_BLACK" = "黒一色";
+"LIBRARY_PHOTOS" = "写真から選択…";

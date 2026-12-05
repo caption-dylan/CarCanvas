@@ -151,3 +151,15 @@
 "CACHE_RESTORE_ALL_TITLE" = "暂存全部原件的恢复？";
 "CACHE_RESTORE_ALL_MESSAGE" = "将当前列表中有效原件的恢复加入待应用列表，只替换这些文件名对应的待应用照片或恢复。此时不会写入或注销；点“应用”完成，或点“清空”撤销。";
 "CACHE_EDIT_NOTHING_PENDING" = "没有待应用的修改。";
+
+/* Built-in wallpaper library */
+"LIBRARY_TITLE" = "壁纸库";
+"LIBRARY_BUICK_TITLE" = "昂科威 Plus · 原厂壁纸";
+"LIBRARY_OEM_EMPTY" = "暂无已核实的原厂壁纸";
+"LIBRARY_OEM_EMPTY_HINT" = "尚未找到完整的 2026 款原厂图库。已核实且获授权的图片将在这里显示。";
+"LIBRARY_TEST_TITLE" = "内置测试背景";
+"LIBRARY_TEST_HINT" = "自制测试图，非别克原厂壁纸。CarPlay 可能不保留透明度。";
+"LIBRARY_TRANSPARENT" = "完全透明背景";
+"LIBRARY_ALPHA_PROBE" = "Alpha 透明度测试";
+"LIBRARY_BLACK" = "纯黑背景";
+"LIBRARY_PHOTOS" = "从相册选择…";

@@ -151,3 +151,15 @@
 "CACHE_RESTORE_ALL_TITLE" = "Stage all original backups?";
 "CACHE_RESTORE_ALL_MESSAGE" = "Stage the valid saved originals shown in the list, replacing pending edits for those filenames only. Nothing is written or logged out yet; tap Apply to finish or Clear to cancel.";
 "CACHE_EDIT_NOTHING_PENDING" = "No pending changes to apply.";
+
+/* Built-in wallpaper library */
+"LIBRARY_TITLE" = "Wallpaper library";
+"LIBRARY_BUICK_TITLE" = "Buick Envision Plus · OEM wallpapers";
+"LIBRARY_OEM_EMPTY" = "No verified OEM images";
+"LIBRARY_OEM_EMPTY_HINT" = "The complete 2026 OEM collection has not been sourced. Verified and licensed assets will appear here.";
+"LIBRARY_TEST_TITLE" = "Built-in test backgrounds";
+"LIBRARY_TEST_HINT" = "Original test patterns, not Buick factory wallpapers. CarPlay may discard transparency.";
+"LIBRARY_TRANSPARENT" = "Transparent background";
+"LIBRARY_ALPHA_PROBE" = "Alpha test stripes";
+"LIBRARY_BLACK" = "Solid black";
+"LIBRARY_PHOTOS" = "Choose from Photos…";
