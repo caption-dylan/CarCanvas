@@ -49,7 +49,7 @@ final class CarPlayDisplayMonitor: ObservableObject {
             return DisplayInfo(pixelWidth: pixelWidth, pixelHeight: pixelHeight,
                                pointWidth: pointWidth, pointHeight: pointHeight,
                                scale: screen.scale,
-                               isNativeResolution: mode.equalTo(native))
+                               isNativeResolution: mode == native)
         }
         lastChecked = Date()
     }
