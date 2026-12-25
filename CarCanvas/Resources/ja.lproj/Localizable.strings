@@ -171,11 +171,11 @@
 "BROWSER_DETECTED_SIZE_FOOTER" = "サイズはこの iPhone の CarPlay 壁紙キャッシュからピクセル単位で読み取ります。壁紙のトリミングに使用できますが、車載ディスプレイのリアルタイムの物理解像度ではありません。" ;
 "DISPLAY_CARPLAY_TITLE" = "CarPlay 外部ディスプレイ";
 "DISPLAY_NOT_EXPOSED" = "iOS から CarCanvas に外部ディスプレイが公開されていません";
-"DISPLAY_NOT_EXPOSED_DETAIL" = "通常の iPhone アプリが車載ディスプレイを読み取れるとは限りません。CarPlay に接続して再検出してください。それでも表示されない場合、現在の公開 API では車載ディスプレイの解像度を取得できません。";
+"DISPLAY_NOT_EXPOSED_DETAIL" = "iOS はこのアプリに外部ディスプレイを列挙していません。通常の iPhone アプリには CarPlay の接続状態を確実に取得する公開 API がありません。車両に接続して再検出してください。それでも表示されない場合、現在の API では表示情報を取得できません。";
 "DISPLAY_EXTERNAL_NUMBER" = "外部ディスプレイ %ld";
 "DISPLAY_LOGICAL_SIZE" = "論理サイズ";
 "DISPLAY_SCALE" = "スケール";
 "DISPLAY_NATIVE_MODE" = "ネイティブ表示モード";
 "DISPLAY_CURRENT_MODE" = "非ネイティブ表示モード";
 "DISPLAY_REFRESH" = "ディスプレイを再検出";
-"DISPLAY_CARPLAY_FOOTER" = "公開 UIScreen API で iOS が公開するメイン以外のディスプレイのみ表示します。ピクセル解像度は現在の表示モードから取得しますが、システムバーやサイドバーを除いた CarPlay コンテンツ領域と一致するとは限りません。壁紙キャッシュのサイズを代用しません。"
+"DISPLAY_CARPLAY_FOOTER" = "公開 UIScreen API で iOS が公開するメイン以外のディスプレイのみ表示します。通常のアプリでは外部ディスプレイが CarPlay かどうかを確実に判定できず、システムバーやサイドバーを除いた CarPlay コンテンツ領域も取得できません。ここでは iOS が公開する表示モードの解像度のみを表示し、壁紙キャッシュのサイズを代用しません。"
