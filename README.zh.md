@@ -89,7 +89,12 @@ bash scripts/run-mac-editor.sh
 bash scripts/build-release.sh
 ```
 
-默认分别生成 Apple Silicon（arm64）和 Intel（x86_64）版本的 DMG 与 ZIP，使用 Developer ID Application 签名、Hardened Runtime、时间戳，并对 App 和 DMG 执行公证及票据装订。可通过 `TARGET_ARCHS="arm64"` 或 `TARGET_ARCHS="x86_64"` 只构建单一架构；本机测试可使用 `bash scripts/build-release.sh --unsigned` 跳过正式签名与公证。公证配置可用 `--notary-profile` 覆盖，默认使用 `AC_NOTARY`。
+默认同时构建 macOS 编辑器和 iPhone/iPad 应用：
+
+- macOS：分别生成 Apple Silicon（arm64）和 Intel（x86_64）版本的 DMG 与 ZIP，使用 Developer ID Application 签名、Hardened Runtime、时间戳，并对 App 和 DMG 执行公证及票据装订。公证配置默认使用钥匙串中的 `AC_NOTARY`。
+- iOS：使用个人开发者 Team ID `92F276A28J`、App Group `group.cpatain.carcanvas` 和 Bundle ID `com.cpatain.carcanvas`，通过 Xcode 自动签名导出 Development IPA：`dist/CarCanvas-iOS-development.ipa`。需要在 Xcode 登录对应付费开发者账号，并确保 App Group 已在开发者后台注册、关联到 App ID；目标 iPhone 必须先注册到该开发团队，才能安装此 Development IPA。
+
+iOS 不使用 Developer ID，也不走 macOS Notary 公证流程；iOS IPA 由 Apple Development 证书和开发描述文件签名。只构建某个平台可使用 `--mac-only` 或 `--ios-only`。可通过 `TARGET_ARCHS="arm64"` 或 `TARGET_ARCHS="x86_64"` 控制 macOS 架构。本机测试可使用 `--unsigned` 跳过正式签名和公证（iOS 会生成未签名 IPA）。公证配置可用 `--notary-profile` 覆盖，默认 `AC_NOTARY`。
 
 详见 [使用说明及真机验证边界](docs/buick-wallpaper-editor.md)。
 
