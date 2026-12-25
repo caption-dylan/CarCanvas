@@ -169,3 +169,13 @@
 "BROWSER_DETECTED_SIZE_EMPTY" = "No dimensions found yet. Generate wallpaper caches in CarPlay Settings, then scan again.";
 "BROWSER_DETECT_SIZE_REFRESH" = "Read Sizes Again";
 "BROWSER_DETECTED_SIZE_FOOTER" = "Sizes are read in pixels from the CarPlay wallpaper caches on this iPhone and can be used for wallpaper cropping. They are not the live physical resolution of the vehicle display." ;
+"DISPLAY_CARPLAY_TITLE" = "CarPlay External Display";
+"DISPLAY_NOT_EXPOSED" = "iOS has not exposed an external display to CarCanvas";
+"DISPLAY_NOT_EXPOSED_DETAIL" = "iOS does not guarantee that an ordinary iPhone app can read the vehicle display. Connect to CarPlay and check again. If it remains unavailable, the current public APIs do not provide the vehicle resolution.";
+"DISPLAY_EXTERNAL_NUMBER" = "External Display %ld";
+"DISPLAY_LOGICAL_SIZE" = "Logical Size";
+"DISPLAY_SCALE" = "Scale";
+"DISPLAY_NATIVE_MODE" = "Using native display mode";
+"DISPLAY_CURRENT_MODE" = "Using a non-native display mode";
+"DISPLAY_REFRESH" = "Detect Displays Again";
+"DISPLAY_CARPLAY_FOOTER" = "Only non-main displays exposed by iOS through the public UIScreen API are shown. Pixel resolution comes from the current display mode and may differ from the CarPlay content viewport after system bars or sidebars. Wallpaper-cache dimensions are never used as a substitute."
