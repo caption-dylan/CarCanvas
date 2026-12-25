@@ -169,3 +169,13 @@
 "BROWSER_DETECTED_SIZE_EMPTY" = "尚未读取到尺寸。请先在 CarPlay 设置中生成壁纸缓存，然后重新扫描。";
 "BROWSER_DETECT_SIZE_REFRESH" = "重新读取尺寸";
 "BROWSER_DETECTED_SIZE_FOOTER" = "尺寸来自 iPhone 上的 CarPlay 壁纸缓存（像素），可用于壁纸裁剪；不代表车机实时显示区域的物理分辨率。" ;
+"DISPLAY_CARPLAY_TITLE" = "CarPlay 外接显示屏";
+"DISPLAY_NOT_EXPOSED" = "系统未向 CarCanvas 暴露外接显示屏";
+"DISPLAY_NOT_EXPOSED_DETAIL" = "iOS 不保证普通 iPhone App 能读取 CarPlay 车机屏幕。请连接 CarPlay 后重新检测；若仍未显示，当前系统接口无法提供车机分辨率。";
+"DISPLAY_EXTERNAL_NUMBER" = "外接显示屏 %ld";
+"DISPLAY_LOGICAL_SIZE" = "逻辑尺寸";
+"DISPLAY_SCALE" = "缩放比例";
+"DISPLAY_NATIVE_MODE" = "当前为原生显示模式";
+"DISPLAY_CURRENT_MODE" = "当前为非原生显示模式";
+"DISPLAY_REFRESH" = "重新检测显示屏";
+"DISPLAY_CARPLAY_FOOTER" = "仅显示 iOS 通过公开 UIScreen API 暴露的非 iPhone 主屏幕。像素分辨率来自当前显示模式；这不保证等于 CarPlay 内容区（扣除状态栏或边栏后）的窗口尺寸。壁纸缓存尺寸不会用作替代值。"
