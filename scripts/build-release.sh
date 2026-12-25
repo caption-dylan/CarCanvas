@@ -72,6 +72,7 @@ if [[ "$BUILD_IOS" -eq 1 ]]; then
   [[ "$IOS_APP_GROUP" =~ ^group\.[A-Za-z0-9.-]+$ ]] || fail "无效 iOS App Group：$IOS_APP_GROUP"
   [[ "$IOS_BUNDLE_ID" =~ ^[A-Za-z0-9.-]+$ ]] || fail "无效 iOS Bundle ID：$IOS_BUNDLE_ID"
   xcodegen generate --spec "$PROJECT_ROOT/project.yml"
+  mkdir -p "$PROJECT_ROOT/.build"
   ios_work="$(mktemp -d "$PROJECT_ROOT/.build/ios-release.XXXXXXXX")"
   trap 'rm -rf "$ios_work"' EXIT
   entitlements="$ios_work/CarCanvas.entitlements"
