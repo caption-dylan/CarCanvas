@@ -81,6 +81,16 @@ bash scripts/install.sh --launch
 bash scripts/run-mac-editor.sh
 ```
 
+### macOS 编辑器正式打包（签名 / 公证 / DMG）
+
+需要安装 Developer ID Application 证书，并在钥匙串中配置好 `notarytool` 公证凭证。公证配置名称默认为 `AC_NOTARY`：
+
+```sh
+bash scripts/build-release.sh
+```
+
+默认分别生成 Apple Silicon（arm64）和 Intel（x86_64）版本的 DMG 与 ZIP，使用 Developer ID Application 签名、Hardened Runtime、时间戳，并对 App 和 DMG 执行公证及票据装订。可通过 `TARGET_ARCHS="arm64"` 或 `TARGET_ARCHS="x86_64"` 只构建单一架构；本机测试可使用 `bash scripts/build-release.sh --unsigned` 跳过正式签名与公证。公证配置可用 `--notary-profile` 覆盖，默认使用 `AC_NOTARY`。
+
 详见 [使用说明及真机验证边界](docs/buick-wallpaper-editor.md)。
 
 ## 许可与致谢
