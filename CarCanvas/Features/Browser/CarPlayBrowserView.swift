@@ -66,27 +66,6 @@ struct CarPlayBrowserView: View {
             } header: { Text(L("DISPLAY_CARPLAY_TITLE")) } footer: {
                 Text(L("DISPLAY_CARPLAY_FOOTER"))
             }
-            Section {
-                if store.isLoading {
-                    ProgressView(L("BROWSER_LOADING"))
-                } else {
-                    if let light = detectedSizeSummary(for: .light) {
-                        LabeledContent(L("BROWSER_DETECTED_LIGHT"), value: light)
-                    }
-                    if let dark = detectedSizeSummary(for: .dark) {
-                        LabeledContent(L("BROWSER_DETECTED_DARK"), value: dark)
-                    }
-                    if detectedSizeSummary(for: .light) == nil && detectedSizeSummary(for: .dark) == nil {
-                        Text(L("BROWSER_DETECTED_SIZE_EMPTY")).font(.caption).foregroundStyle(.secondary)
-                    }
-                    Button { Task { await store.load(forceRefresh: true) } } label: {
-                        Label(L("BROWSER_DETECT_SIZE_REFRESH"), systemImage: "arrow.clockwise")
-                    }
-                    .disabled(store.isLoading || edits.isWorking || isPreparingCrop)
-                }
-            } header: { Text(L("BROWSER_DETECTED_SIZE_TITLE")) } footer: {
-                Text(L("BROWSER_DETECTED_SIZE_FOOTER"))
-            }
             Section { StatusBanner() }
             Section {
                 if store.isLoading || (!edits.isReady && edits.loadError == nil) { ProgressView(L("BROWSER_LOADING")) }
@@ -254,16 +233,6 @@ struct CarPlayBrowserView: View {
         hasPending(target) ? edits.pixelSizes[target.path] : store.pixelSizes[target.path]
     }
 
-    /// Read actual pixel geometry from the discovered system CPBitmap cache.
-    /// Multiple cache variants are shown once per distinct resolution.
-    private func detectedSizeSummary(for appearance: WallpaperTarget.Appearance) -> String? {
-        let values = store.targets
-            .filter { $0.appearance == appearance }
-            .compactMap { store.pixelSizes[$0.path] }
-            .map { "\(Int($0.width)) × \(Int($0.height))" }
-        let unique = Array(Set(values)).sorted()
-        return unique.isEmpty ? nil : unique.joined(separator: " / ")
-    }
 
     private func status(for target: WallpaperTarget) -> String? {
         if let edit = edits.pending.first(where: { $0.target.path == target.path }) {
