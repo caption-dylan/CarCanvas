@@ -4,9 +4,9 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-TEAM="${CARCANVAS_TEAM_ID:-}"
-GROUP="${CARCANVAS_APP_GROUP:-}"
-BUNDLE="${CARCANVAS_BUNDLE_ID:-com.carcanvas.wq}"
+TEAM="${CARCANVAS_TEAM_ID:-92F276A28J}"
+GROUP="${CARCANVAS_APP_GROUP:-group.cpatain.carcanvas}"
+BUNDLE="${CARCANVAS_BUNDLE_ID:-com.cpatain.carcanvas}"
 DEVICE=""
 CONFIG=Debug
 LAUNCH=0
@@ -17,7 +17,7 @@ usage() {
 Usage: bash scripts/install.sh [options]
   --team ID          Apple development team ID (or CARCANVAS_TEAM_ID)
   --app-group ID     Registered App Group (or CARCANVAS_APP_GROUP)
-  --bundle-id ID     Registered bundle ID (default: com.carcanvas.wq)
+  --bundle-id ID     Registered bundle ID (default: com.cpatain.carcanvas)
                      or CARCANVAS_BUNDLE_ID
   --device UDID      Select a physical iPhone/iPad; auto-select if only one
   --list             List eligible physical devices and exit
