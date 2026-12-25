@@ -163,3 +163,9 @@
 "LIBRARY_ALPHA_PROBE" = "アルファテスト";
 "LIBRARY_BLACK" = "黒一色";
 "LIBRARY_PHOTOS" = "写真から選択…";
+"BROWSER_DETECTED_SIZE_TITLE" = "CarPlay サイズの自動検出";
+"BROWSER_DETECTED_LIGHT" = "ライト壁紙";
+"BROWSER_DETECTED_DARK" = "ダーク壁紙";
+"BROWSER_DETECTED_SIZE_EMPTY" = "サイズがまだ見つかりません。CarPlay の設定で壁紙キャッシュを生成してから再スキャンしてください。";
+"BROWSER_DETECT_SIZE_REFRESH" = "サイズを再読み込み";
+"BROWSER_DETECTED_SIZE_FOOTER" = "サイズはこの iPhone の CarPlay 壁紙キャッシュからピクセル単位で読み取ります。壁紙のトリミングに使用できますが、車載ディスプレイのリアルタイムの物理解像度ではありません。" ;
