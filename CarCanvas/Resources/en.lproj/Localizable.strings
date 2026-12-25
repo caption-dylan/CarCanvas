@@ -163,3 +163,9 @@
 "LIBRARY_ALPHA_PROBE" = "Alpha test stripes";
 "LIBRARY_BLACK" = "Solid black";
 "LIBRARY_PHOTOS" = "Choose from Photos…";
+"BROWSER_DETECTED_SIZE_TITLE" = "Automatically Detected CarPlay Sizes";
+"BROWSER_DETECTED_LIGHT" = "Light Wallpaper";
+"BROWSER_DETECTED_DARK" = "Dark Wallpaper";
+"BROWSER_DETECTED_SIZE_EMPTY" = "No dimensions found yet. Generate wallpaper caches in CarPlay Settings, then scan again.";
+"BROWSER_DETECT_SIZE_REFRESH" = "Read Sizes Again";
+"BROWSER_DETECTED_SIZE_FOOTER" = "Sizes are read in pixels from the CarPlay wallpaper caches on this iPhone and can be used for wallpaper cropping. They are not the live physical resolution of the vehicle display." ;
