@@ -178,4 +178,4 @@
 "DISPLAY_NATIVE_MODE" = "当前为原生显示模式";
 "DISPLAY_CURRENT_MODE" = "当前为非原生显示模式";
 "DISPLAY_REFRESH" = "重新检测显示屏";
-"DISPLAY_CARPLAY_FOOTER" = "仅显示 iOS 通过公开 UIScreen API 暴露的非 iPhone 主屏幕。普通 App 无法可靠确认该外接屏一定是 CarPlay，也无法读取 CarPlay 内容区扣除状态栏或边栏后的窗口尺寸。这里仅报告系统暴露的显示模式分辨率，不会用壁纸缓存尺寸冒充车机窗口尺寸。"
+"DISPLAY_CARPLAY_FOOTER" = "仅显示 iOS 通过公开 UIScreen API 暴露的非 iPhone 主屏幕。普通 App 无法可靠确认该外接屏一定是 CarPlay，也无法读取 CarPlay 内容区扣除状态栏或边栏后的窗口尺寸。这里仅报告系统暴露的显示模式分辨率，不会用壁纸缓存尺寸冒充车机窗口尺寸。";
