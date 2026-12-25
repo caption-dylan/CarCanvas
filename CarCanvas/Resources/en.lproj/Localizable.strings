@@ -178,4 +178,4 @@
 "DISPLAY_NATIVE_MODE" = "Using native display mode";
 "DISPLAY_CURRENT_MODE" = "Using a non-native display mode";
 "DISPLAY_REFRESH" = "Detect Displays Again";
-"DISPLAY_CARPLAY_FOOTER" = "Only non-main displays exposed through the public UIScreen API are shown. An ordinary app cannot reliably confirm that an external display is CarPlay or read the CarPlay content viewport after system bars and sidebars. This reports only the display mode resolution exposed by iOS; wallpaper-cache dimensions are never substituted."
+"DISPLAY_CARPLAY_FOOTER" = "Only non-main displays exposed through the public UIScreen API are shown. An ordinary app cannot reliably confirm that an external display is CarPlay or read the CarPlay content viewport after system bars and sidebars. This reports only the display mode resolution exposed by iOS; wallpaper-cache dimensions are never substituted.";
