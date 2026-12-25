@@ -163,3 +163,9 @@
 "LIBRARY_ALPHA_PROBE" = "Alpha 透明度测试";
 "LIBRARY_BLACK" = "纯黑背景";
 "LIBRARY_PHOTOS" = "从相册选择…";
+"BROWSER_DETECTED_SIZE_TITLE" = "自动识别的 CarPlay 尺寸";
+"BROWSER_DETECTED_LIGHT" = "日间壁纸";
+"BROWSER_DETECTED_DARK" = "夜间壁纸";
+"BROWSER_DETECTED_SIZE_EMPTY" = "尚未读取到尺寸。请先在 CarPlay 设置中生成壁纸缓存，然后重新扫描。";
+"BROWSER_DETECT_SIZE_REFRESH" = "重新读取尺寸";
+"BROWSER_DETECTED_SIZE_FOOTER" = "尺寸来自 iPhone 上的 CarPlay 壁纸缓存（像素），可用于壁纸裁剪；不代表车机实时显示区域的物理分辨率。" ;
