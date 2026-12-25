@@ -68,10 +68,10 @@ bash scripts/build-unsigned-ipa.sh
 ```sh
 brew install xcodegen
 bash scripts/install.sh --list
-bash scripts/install.sh --team YOUR_TEAM_ID --app-group group.your.carcanvas --bundle-id com.your.carcanvas
+bash scripts/install.sh --launch
 ```
 
-默认自动生成工程、Debug 构建、签名并通过 `devicectl` 安装。多个设备时用 `--device UDID` 指定；`--release` 构建 Release，`--launch` 安装后启动。常用签名配置可通过环境变量 `CARCANVAS_TEAM_ID`、`CARCANVAS_APP_GROUP`、`CARCANVAS_BUNDLE_ID` 保存到本地 shell 配置，之后只执行 `bash scripts/install.sh`。不修改原始签名文件，不影响未签名 IPA 构建。如果账号不能为 App Group 配置签名，请使用原有支持 App Group 的侧载方式。
+安装脚本已预设个人开发者签名配置（Team ID、App Group 和 Bundle ID），通常直接执行 `bash scripts/install.sh` 即可完成 Debug 构建、签名和真机安装；添加 `--launch` 可在安装后启动应用。多个设备时用 `--device UDID` 指定，`--release` 构建 Release。也可以通过命令行参数或 `CARCANVAS_TEAM_ID`、`CARCANVAS_APP_GROUP`、`CARCANVAS_BUNDLE_ID` 环境变量覆盖默认值。账号必须有权限为该 App Group 配置签名。不修改原始签名文件，不影响未签名 IPA 构建。
 
 ## macOS 壁纸编辑器
 
