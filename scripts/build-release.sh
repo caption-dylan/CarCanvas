@@ -18,6 +18,7 @@ IOS_APP_GROUP="${CARCANVAS_APP_GROUP:-group.cpatain.carcanvas}"
 IOS_BUNDLE_ID="${CARCANVAS_BUNDLE_ID:-com.cpatain.carcanvas}"
 BUILD_MAC=1
 BUILD_IOS=1
+outputs=()
 
 fail() { echo "错误：$*" >&2; exit 1; }
 usage() {
@@ -84,6 +85,7 @@ if [[ "$BUILD_IOS" -eq 1 ]]; then
     bash "$PROJECT_ROOT/scripts/build-unsigned-ipa.sh"
     mkdir -p "$DIST_DIR"
     cp "$PROJECT_ROOT"/artifacts/CarCanvas-v*-unsigned.ipa "$DIST_DIR/"
+    outputs+=("$DIST_DIR"/CarCanvas-v*-unsigned.ipa)
   else
     echo "[iOS 2/4] Archive：个人开发者自动签名"
     xcodebuild \
@@ -120,6 +122,7 @@ EOF
     codesign -d --entitlements :- "$signed_app" > "$ios_work/signed-entitlements.plist" 2>/dev/null
     /usr/libexec/PlistBuddy -c "Print :com.apple.security.application-groups:0" "$ios_work/signed-entitlements.plist" | grep -Fx "$IOS_APP_GROUP" >/dev/null || fail "签名后的 IPA 未包含预期 App Group。"
     echo "iOS IPA：$DIST_DIR/CarCanvas-iOS-development.ipa"
+    outputs+=("$DIST_DIR/CarCanvas-iOS-development.ipa")
   fi
 fi
 
