@@ -11,6 +11,7 @@ struct CarPlayBrowserView: View {
     @EnvironmentObject private var settings: SettingsStore
     @StateObject private var store = CarPlayBrowserStore.shared
     @StateObject private var edits = CacheEditStore.shared
+    @StateObject private var displayMonitor = CarPlayDisplayMonitor()
     @State private var pickedItem: PhotosPickerItem?
     @State private var pickedTarget: WallpaperTarget?
     @State private var showPhotoPicker = false
@@ -40,6 +41,31 @@ struct CarPlayBrowserView: View {
 
     var body: some View {
         List {
+            Section {
+                if displayMonitor.displays.isEmpty {
+                    Label(L("DISPLAY_NOT_EXPOSED"), systemImage: "display.trianglebadge.exclamationmark")
+                        .foregroundStyle(.secondary)
+                    Text(L("DISPLAY_NOT_EXPOSED_DETAIL"))
+                        .font(.caption).foregroundStyle(.secondary)
+                } else {
+                    ForEach(Array(displayMonitor.displays.enumerated()), id: \.offset) { index, display in
+                        VStack(alignment: .leading, spacing: 5) {
+                            LabeledContent(LF("DISPLAY_EXTERNAL_NUMBER", index + 1),
+                                           value: "\(display.pixelWidth) × \(display.pixelHeight) px")
+                            LabeledContent(L("DISPLAY_LOGICAL_SIZE"),
+                                           value: "\(display.pointWidth) × \(display.pointHeight) pt")
+                            LabeledContent(L("DISPLAY_SCALE"), value: String(format: "%.2fx", display.scale))
+                            Text(display.isNativeResolution ? L("DISPLAY_NATIVE_MODE") : L("DISPLAY_CURRENT_MODE"))
+                                .font(.caption2).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                Button { displayMonitor.refresh() } label: {
+                    Label(L("DISPLAY_REFRESH"), systemImage: "arrow.clockwise")
+                }
+            } header: { Text(L("DISPLAY_CARPLAY_TITLE")) } footer: {
+                Text(L("DISPLAY_CARPLAY_FOOTER"))
+            }
             Section {
                 if store.isLoading {
                     ProgressView(L("BROWSER_LOADING"))
